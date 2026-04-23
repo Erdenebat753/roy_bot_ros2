@@ -1,0 +1,214 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Alpha: 0.35
+      Cell Size: 1
+      Plane: XY
+      Plane Cell Count: 30
+      Color: 160; 160; 164
+    - Class: rviz_default_plugins/Map
+      Name: Map
+      Enabled: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /map
+      Update Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /map_updates
+      Alpha: 1
+      Color Scheme: map
+      Draw Behind: false
+      Use Timestamp: false
+    - Class: rviz_default_plugins/RobotModel
+      Name: RobotModel
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+      Visual Enabled: true
+      Collision Enabled: false
+      TF Prefix:
+        Value: ""
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: true
+      Show Arrows: true
+      Show Axes: true
+      Marker Scale: 0.25
+      Update Interval: 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: LaserScan
+      Enabled: true
+      Topic:
+        Value: /scan
+      Color: 255; 85; 0
+      Style: Flat Squares
+      Size (m): 0.03
+      Use Fixed Frame: true
+      Selectable: true
+      Queue Size: 10
+      Decay Time: 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: UltrasonicFront
+      Enabled: true
+      Topic:
+        Value: /ultrasonic_front/scan
+      Color: 0; 255; 255
+      Style: Flat Squares
+      Size (m): 0.06
+      Use Fixed Frame: true
+      Selectable: true
+      Queue Size: 10
+      Decay Time: 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: BumperFront
+      Enabled: false
+      Topic:
+        Value: /bumper_front/scan
+      Color: 255; 0; 85
+      Style: Flat Squares
+      Size (m): 0.08
+      Use Fixed Frame: true
+      Selectable: true
+      Queue Size: 10
+      Decay Time: 0.2
+    - Class: rviz_default_plugins/LaserScan
+      Name: CameraScan
+      Enabled: false
+      Topic:
+        Value: /camera_scan
+      Color: 85; 255; 0
+      Style: Flat Squares
+      Size (m): 0.06
+      Use Fixed Frame: false
+      Selectable: true
+      Queue Size: 10
+      Decay Time: 0.5
+    - Alpha: 1
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: -10
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/PointCloud2
+      Color: 255; 85; 0
+      Color Transformer: FlatColor
+      Decay Time: 0.5
+      Enabled: false
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: FilteredDepthObstacles
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 6
+      Size (m): 0.08
+      Style: Boxes
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /camera/depth/obstacles
+      Use Fixed Frame: true
+    - Class: rviz_default_plugins/DepthCloud
+      Name: DepthCloud
+      Enabled: false
+      Depth Map Topic:
+        Value: /camera/camera/depth/image_rect_raw
+      Camera Info Topic:
+        Value: /camera/camera/depth/camera_info
+      Queue Size: 5
+      Size (Pixels): 3
+      Style: Points
+      Color Transformer: FlatColor
+      Use Fixed Frame: true
+      Occlusion Compensation: false
+      Depth Map Transport Hint: raw
+      Color Transport Hint: raw
+      Min Depth: 0.1
+      Max Depth: 10.0
+      Auto Size: true
+      Axis: Z
+    - Class: rviz_default_plugins/Path
+      Name: GlobalPath
+      Enabled: true
+      Topic:
+        Value: /plan
+      Color: 0; 255; 0
+      Line Width: 0.04
+      Buffer Length: 1
+      Head Diameter: 0.08
+      Head Length: 0.2
+      Shaft Diameter: 0.03
+      Shaft Length: 0.15
+      Pose Style: None
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+    - Class: rviz_default_plugins/Path
+      Name: LocalPath
+      Enabled: true
+      Topic:
+        Value: /local_plan
+      Color: 255; 255; 0
+      Line Width: 0.04
+      Buffer Length: 1
+      Head Diameter: 0.08
+      Head Length: 0.2
+      Shaft Diameter: 0.03
+      Shaft Length: 0.15
+      Pose Style: None
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: map
+    Frame Rate: 20
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 8.0
+      Focal Point:
+        X: 0
+        Y: 0
+        Z: 0.25
+      Pitch: 1.1
+      Yaw: 0.8

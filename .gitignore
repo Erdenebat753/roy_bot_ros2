@@ -1,0 +1,28 @@
+.colcon/
+.ros/
+
+# ROS / colcon build outputs
+build/
+install/
+log/
+
+# Local runtime configuration and logs
+.env
+.env.*
+!.env.example
+.backend_pid
+Ogre.log
+*.log
+
+# Local artifacts and caches
+.artifacts/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

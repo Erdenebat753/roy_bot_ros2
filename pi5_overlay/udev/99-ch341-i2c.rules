@@ -1,0 +1,1 @@
+SUBSYSTEM=="i2c-dev", ATTR{name}=="CH341 I2C USB*", GROUP="i2c", MODE="0660"

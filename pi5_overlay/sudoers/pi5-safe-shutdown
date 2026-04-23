@@ -1,0 +1,1 @@
+pi5 ALL=(root) NOPASSWD: /usr/local/bin/pi5-safe-shutdown

@@ -1,0 +1,143 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="mobile_robot_base" params="mesh_dir caster_radius caster_xyz base_mass caster_mass">
+    <link name="base_footprint"/>
+
+    <link name="base_link">
+      <xacro:box_inertial mass="${base_mass}" x="0.31" y="0.31" z="0.20"/>
+      <visual>
+        <origin xyz="0.00588 0 0.02084596" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/base_body.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="base_gray"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.11270000" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.31 0.31 0.20"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="bumper_link">
+      <xacro:box_inertial mass="0.15" x="0.307" y="0.079" z="0.073"/>
+      <visual>
+        <origin xyz="-0.003 0 0.02084596" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/bumper_left.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="bumper_black"/>
+      </visual>
+      <visual>
+        <origin xyz="-0.003 0 0.02084596" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/bumper_center.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="bumper_black"/>
+      </visual>
+      <visual>
+        <origin xyz="-0.003 0 0.02084596" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/bumper_right.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="bumper_black"/>
+      </visual>
+    </link>
+
+    <link name="bumper_left_sensor_link">
+      <xacro:sphere_inertial mass="0.005" radius="0.006"/>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="0.006"/>
+        </geometry>
+        <material name="ultra_blue"/>
+      </visual>
+    </link>
+
+    <link name="bumper_center_sensor_link">
+      <xacro:sphere_inertial mass="0.005" radius="0.006"/>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="0.006"/>
+        </geometry>
+        <material name="imu_red"/>
+      </visual>
+    </link>
+
+    <link name="bumper_right_sensor_link">
+      <xacro:sphere_inertial mass="0.005" radius="0.006"/>
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="0.006"/>
+        </geometry>
+        <material name="ultra_blue"/>
+      </visual>
+    </link>
+
+    <link name="front_caster_link">
+      <xacro:sphere_inertial mass="${caster_mass}" radius="${caster_radius}"/>
+      <visual>
+        <origin xyz="${caster_xyz}" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+        <material name="wheel_black"/>
+      </visual>
+      <collision>
+        <origin xyz="${caster_xyz}" rpy="0 0 0"/>
+        <geometry>
+          <sphere radius="${caster_radius}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_footprint_to_base_link" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <joint name="base_to_bumper" type="fixed">
+      <parent link="base_link"/>
+      <child link="bumper_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <joint name="bumper_to_left_sensor" type="fixed">
+      <parent link="bumper_link"/>
+      <child link="bumper_left_sensor_link"/>
+      <origin xyz="0.145 0.105 0.055" rpy="0 0 0"/>
+    </joint>
+
+    <joint name="bumper_to_center_sensor" type="fixed">
+      <parent link="bumper_link"/>
+      <child link="bumper_center_sensor_link"/>
+      <origin xyz="0.155 0.000 0.055" rpy="0 0 0"/>
+    </joint>
+
+    <joint name="bumper_to_right_sensor" type="fixed">
+      <parent link="bumper_link"/>
+      <child link="bumper_right_sensor_link"/>
+      <origin xyz="0.145 -0.105 0.055" rpy="0 0 0"/>
+    </joint>
+
+    <joint name="base_to_front_caster" type="fixed">
+      <parent link="base_link"/>
+      <child link="front_caster_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="front_caster_link">
+      <mu1>0.05</mu1>
+      <mu2>0.05</mu2>
+      <kp>100000.0</kp>
+      <kd>10.0</kd>
+      <minDepth>0.0001</minDepth>
+      <maxVel>1.0</maxVel>
+    </gazebo>
+  </xacro:macro>
+</robot>

@@ -1,0 +1,17 @@
+[Unit]
+Description=Pi5 ROS2 Sensors Bringup
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi5
+WorkingDirectory=/home/pi5/ros2_ws
+Environment=HOME=/home/pi5
+EnvironmentFile=-/home/pi5/ros2_ws/pi5_sensors.env
+ExecStart=/bin/bash -lc "source /home/pi5/ros2_cyclone_env.sh && cd /home/pi5/ros2_ws && exec ./run_sensors.sh ${PI5_SENSORS_ARGS:-camera_enabled:=false color_enabled:=false pointcloud_enable:=false align_depth_enable:=false filtered_obstacles_enable:=false lidar_enabled:=true}"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

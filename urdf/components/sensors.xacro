@@ -1,0 +1,233 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="mobile_robot_sensors" params="mesh_dir">
+    <link name="depth_camera_link">
+      <xacro:box_inertial mass="0.08" x="0.125" y="0.028" z="0.026"/>
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/depth_camera.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="sensor_dark"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.125 0.028 0.026"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_to_depth_camera" type="fixed">
+      <parent link="base_link"/>
+      <child link="depth_camera_link"/>
+      <origin xyz="-0.009 0 0.2812000" rpy="0 0 0"/>
+    </joint>
+
+    <link name="depth_camera_optical_frame">
+      <inertial>
+        <mass value="0.001"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+      </inertial>
+    </link>
+
+    <joint name="depth_camera_to_optical" type="fixed">
+      <parent link="depth_camera_link"/>
+      <child link="depth_camera_optical_frame"/>
+      <origin xyz="0 0 0" rpy="-1.5708 0 -1.5708"/>
+    </joint>
+
+    <link name="camera_link">
+      <inertial>
+        <mass value="0.001"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+      </inertial>
+    </link>
+
+    <joint name="depth_camera_to_camera_link" type="fixed">
+      <parent link="depth_camera_link"/>
+      <child link="camera_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="depth_camera_link">
+      <sensor name="front_depth_camera" type="depth_camera">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>true</visualize>
+        <topic>/camera/depth/image_raw</topic>
+        <camera>
+          <horizontal_fov>1.518</horizontal_fov>
+          <image>
+            <width>320</width>
+            <height>240</height>
+            <format>R_FLOAT32</format>
+          </image>
+          <clip>
+            <near>0.1</near>
+            <far>10.0</far>
+          </clip>
+          <camera_info_topic>/camera/depth/camera_info</camera_info_topic>
+          <optical_frame_id>depth_camera_optical_frame</optical_frame_id>
+        </camera>
+      </sensor>
+    </gazebo>
+
+    <gazebo reference="base_to_depth_camera">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
+    <gazebo reference="depth_camera_to_optical">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
+    <link name="lidar_link">
+      <xacro:cylinder_inertial mass="0.12" radius="0.0275" length="0.041" rpy="1.5708 0 1.5708"/>
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/lidar_sensor.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="lidar_dark"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <cylinder radius="0.0275" length="0.041"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_to_lidar" type="fixed">
+      <parent link="base_link"/>
+      <child link="lidar_link"/>
+      <origin xyz="-0.0712 0 0.29972596" rpy="0 0 0"/>
+    </joint>
+
+    <link name="laser">
+      <inertial>
+        <mass value="0.001"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="1e-6" ixy="0" ixz="0" iyy="1e-6" iyz="0" izz="1e-6"/>
+      </inertial>
+    </link>
+
+    <joint name="lidar_to_laser" type="fixed">
+      <parent link="lidar_link"/>
+      <child link="laser"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="lidar_link">
+      <sensor name="front_lidar" type="gpu_lidar">
+        <update_rate>10</update_rate>
+        <visualize>true</visualize>
+        <always_on>true</always_on>
+        <gz_frame_id>lidar_link</gz_frame_id>
+        <topic>/scan</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1.0</resolution>
+              <min_angle>-3.14159</min_angle>
+              <max_angle>3.14159</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>8.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+    </gazebo>
+
+    <gazebo reference="base_to_lidar">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
+    <link name="ultrasonic_link">
+      <xacro:box_inertial mass="0.03" x="0.019" y="0.016" z="0.016"/>
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5708 0 1.5708"/>
+        <geometry>
+          <mesh filename="${mesh_dir}/ultra_sonic.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="ultra_blue"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.019 0.016 0.016"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_to_ultrasonic" type="fixed">
+      <parent link="base_link"/>
+      <child link="ultrasonic_link"/>
+      <origin xyz="0.15400 0 0.03972596" rpy="0 0 0"/>
+    </joint>
+
+    <gazebo reference="ultrasonic_link">
+      <sensor name="front_ultrasonic" type="gpu_lidar">
+        <always_on>true</always_on>
+        <update_rate>12</update_rate>
+        <visualize>true</visualize>
+        <gz_frame_id>ultrasonic_link</gz_frame_id>
+        <topic>/ultrasonic_front/scan</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>5</samples>
+              <resolution>1.0</resolution>
+              <min_angle>-0.12</min_angle>
+              <max_angle>0.12</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>1</samples>
+              <resolution>1.0</resolution>
+              <min_angle>0.0</min_angle>
+              <max_angle>0.0</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.03</min>
+            <max>2.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </lidar>
+      </sensor>
+    </gazebo>
+
+    <gazebo reference="base_to_ultrasonic">
+      <preserveFixedJoint>true</preserveFixedJoint>
+    </gazebo>
+
+    <link name="imu_link">
+      <xacro:box_inertial mass="0.02" x="0.03" y="0.02" z="0.01"/>
+      <visual>
+        <origin xyz="-0.073 0 0.03972596" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.03 0.02 0.01"/>
+        </geometry>
+        <material name="imu_red"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0.17472596" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.03 0.02 0.01"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <joint name="base_to_imu" type="fixed">
+      <parent link="base_link"/>
+      <child link="imu_link"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </joint>
+  </xacro:macro>
+</robot>
